@@ -7,7 +7,7 @@ No build step. The site is `index.html`, `style.css`, and the files in `assets/`
 ## What’s on the page
 
 - Jeremy Clarkson’s line, **“I believe in speed. And power.”**, with the YouTube clip embedded to start at 0:51 (`https://youtu.be/4n91tUoUWSo`).
-- A freeze frame of Eisen mid-freefall, taken from [this Frieren clip](https://youtu.be/JU0d_PvRCz0) at **21.000 seconds**. Alternate frames (including the cliff-drop with Frieren and Himmel) are in `../race-house-frames/` if you want to swap the still.
+- A muted looping clip of Eisen’s cliff jump, taken from [this Frieren clip](https://youtu.be/JU0d_PvRCz0) (17.600s–21.600s). The still at 21.000s remains the poster and Open Graph image.
 
 ## Deploy to GitHub Pages
 

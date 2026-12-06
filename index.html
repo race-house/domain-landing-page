@@ -59,20 +59,48 @@
 
     <section class="eisen" aria-label="Eisen jumping">
       <figure>
-        <picture>
-          <source type="image/webp" srcset="assets/eisen-jump.webp">
-          <img
-            src="assets/eisen-jump.jpg"
-            width="1920"
-            height="1080"
-            alt="Eisen from Frieren: Beyond Journey's End mid-freefall past a cliff, tucked into a cannonball, silver helmet and red cloak catching the light against a blue sky.">
-        </picture>
+        <img
+          class="eisen-poster"
+          src="assets/eisen-jump.jpg"
+          width="1920"
+          height="1080"
+          alt="Eisen from Frieren: Beyond Journey's End mid-freefall past a cliff, tucked into a cannonball, silver helmet and red cloak catching the light against a blue sky.">
+        <video
+          class="eisen-jump"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="assets/eisen-jump.jpg"
+          width="1920"
+          height="1080"
+          aria-label="Eisen from Frieren: Beyond Journey's End climbing a cliff, then leaping and falling past Frieren and Himmel.">
+          <source src="assets/eisen-jump.webm" type="video/webm">
+          <source src="assets/eisen-jump.mp4" type="video/mp4">
+        </video>
       </figure>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <p class="mark">race.house</p>
-  </footer>
+  <script>
+    (function () {
+      var video = document.querySelector("video.eisen-jump");
+      if (!video) return;
+      var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      function apply() {
+        if (motion.matches) {
+          video.pause();
+          video.removeAttribute("autoplay");
+          try { video.currentTime = 0; } catch (e) {}
+        } else if (video.paused) {
+          var play = video.play();
+          if (play && play.catch) play.catch(function () {});
+        }
+      }
+      apply();
+      if (motion.addEventListener) motion.addEventListener("change", apply);
+      else if (motion.addListener) motion.addListener(apply);
+    })();
+  </script>
 </body>
 </html>
